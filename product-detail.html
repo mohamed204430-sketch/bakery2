@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Product Detail Page - The Corner Bakery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+darkMode: "class",
+theme: {
+extend: {
+colors: {
+"primary": "#ee5b2b",
+"background-light": "#fcf9f8",
+"background-dark": "#0a0e27",
+"surface-light": "#ffffff",
+"surface-dark": "#1a1f3a",
+"text-light-primary": "#1b110d",
+"text-light-secondary": "#9a5f4c",
+"text-dark-primary": "#e8e6ff",
+"text-dark-secondary": "#9d97d4",
+"border-light": "#f3eae7",
+"border-dark": "#2d3561",
+},
+fontFamily: {
+"display": ["Plus Jakarta Sans", "sans-serif"]
+},
+borderRadius: {
+"DEFAULT": "0.5rem",
+"lg": "1rem",
+"xl": "1.5rem",
+"full": "9999px"
+},
+},
+},
+}
+</script>
+<style>
+body {
+font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.material-symbols-outlined {
+font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* ============================================ */
+/* LIGHT MODE - Clean & Simple (Default)       */
+/* ============================================ */
+
+/* Light mode has no special effects - clean bakery design */
+
+/* ============================================ */
+/* DARK MODE - LIVE GALAXY THEME 🌌           */
+/* ============================================ */
+
+/* Enhanced LIVE Galaxy Background with Movement */
+.dark body {
+  background: linear-gradient(135deg, #0a0e27 0%, #1a0b2e 50%, #16213e 100%);
+  background-attachment: fixed;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* LIVE Animated Stars Layer 1 - Fast Twinkling */
+.dark body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background-image:
+    radial-gradient(3px 3px at 20% 30%, rgba(255,255,255,1), transparent),
+    radial-gradient(2px 2px at 60% 70%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(2px 2px at 50% 50%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 80% 10%, rgba(147, 51, 234, 1), transparent),
+    radial-gradient(3px 3px at 90% 60%, rgba(59, 130, 246, 1), transparent),
+    radial-gradient(2px 2px at 33% 80%, rgba(217, 70, 166, 1), transparent),
+    radial-gradient(1px 1px at 75% 40%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(2px 2px at 15% 60%, rgba(147, 51, 234, 0.8), transparent),
+    radial-gradient(1px 1px at 45% 25%, rgba(59, 130, 246, 0.9), transparent),
+    radial-gradient(2px 2px at 85% 85%, rgba(217, 70, 166, 0.9), transparent),
+    radial-gradient(1px 1px at 25% 45%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(3px 3px at 65% 15%, rgba(147, 51, 234, 0.9), transparent);
+  background-size: 300% 300%;
+  background-position: 0% 0%;
+  opacity: 0.7;
+  animation: twinkleFast 2s ease-in-out infinite, drift 25s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* LIVE Animated Stars Layer 2 - Medium Twinkling */
+.dark body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, rgba(217, 70, 166, 1), transparent),
+    radial-gradient(1px 1px at 40% 60%, rgba(255,255,255,1), transparent),
+    radial-gradient(2px 2px at 70% 30%, rgba(59, 130, 246, 1), transparent),
+    radial-gradient(1px 1px at 25% 80%, rgba(147, 51, 234, 1), transparent),
+    radial-gradient(3px 3px at 85% 50%, rgba(255,255,255,1), transparent),
+    radial-gradient(1px 1px at 45% 15%, rgba(217, 70, 166, 0.9), transparent),
+    radial-gradient(2px 2px at 65% 85%, rgba(59, 130, 246, 0.9), transparent),
+    radial-gradient(1px 1px at 30% 35%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 55% 55%, rgba(147, 51, 234, 0.9), transparent),
+    radial-gradient(1px 1px at 75% 75%, rgba(217, 70, 166, 0.8), transparent);
+  background-size: 250% 250%;
+  opacity: 0.6;
+  animation: twinkleSlow 4s ease-in-out infinite reverse, drift 35s linear infinite reverse;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* LIVE Moving Nebula Clouds - Continuous Animation */
+.dark .layout-container::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: 
+    radial-gradient(ellipse at 20% 30%, rgba(147, 51, 234, 0.4) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(59, 130, 246, 0.4) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(217, 70, 166, 0.3) 0%, transparent 60%),
+    radial-gradient(ellipse at 30% 80%, rgba(147, 51, 234, 0.3) 0%, transparent 55%),
+    radial-gradient(ellipse at 70% 20%, rgba(59, 130, 246, 0.3) 0%, transparent 55%);
+  animation: floatLive 15s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* LIVE Shooting Stars */
+.dark .layout-container::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  pointer-events: none;
+  z-index: 0;
+  animation: shootingStar 8s linear infinite;
+}
+
+/* LIVE Enhanced Product Cards with Glow */
+.dark .product-detail-card {
+  background: linear-gradient(145deg, rgba(26, 31, 58, 0.95) 0%, rgba(21, 25, 55, 0.98) 100%);
+  border: 1px solid rgba(147, 51, 234, 0.4);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  box-shadow: 
+    0 4px 25px rgba(147, 51, 234, 0.3),
+    0 0 50px rgba(59, 130, 246, 0.15);
+  animation: cardPulse 3s ease-in-out infinite;
+}
+
+.dark .product-detail-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(147, 51, 234, 0.4), transparent 70%);
+  opacity: 0.3;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* LIVE Enhanced Header Nebula with Pulse */
+.dark header {
+  background: linear-gradient(180deg, 
+    rgba(26, 31, 58, 0.98) 0%, 
+    rgba(15, 19, 40, 0.95) 100%) !important;
+  backdrop-filter: blur(25px);
+  border-bottom: 1px solid rgba(147, 51, 234, 0.5) !important;
+  box-shadow: 
+    0 4px 35px rgba(147, 51, 234, 0.3),
+    0 0 60px rgba(59, 130, 246, 0.2);
+  animation: headerGlow 4s ease-in-out infinite;
+}
+
+/* LIVE Galaxy Buttons with Shine Effect */
+.dark .bg-primary,
+.dark button.bg-primary {
+  background: linear-gradient(135deg, #ee5b2b 0%, #d946a6 50%, #9333ea 100%);
+  background-size: 200% 200%;
+  box-shadow: 0 4px 25px rgba(217, 70, 166, 0.6);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  animation: gradientShift 3s ease infinite;
+}
+
+.dark .bg-primary::before,
+.dark button.bg-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: shine 2s ease-in-out infinite;
+}
+
+.dark .bg-primary:hover,
+.dark button.bg-primary:hover {
+  box-shadow: 
+    0 6px 35px rgba(217, 70, 166, 0.8),
+    0 0 50px rgba(147, 51, 234, 0.6);
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* LIVE Cosmic Scrollbar with Glow */
+.dark ::-webkit-scrollbar {
+  width: 12px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #0a0e27;
+  border-left: 1px solid rgba(147, 51, 234, 0.3);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #5b4b8a, #2c3e7a);
+  border-radius: 6px;
+  border: 2px solid #0a0e27;
+  box-shadow: 0 0 15px rgba(147, 51, 234, 0.5);
+  animation: thumbGlow 2s ease-in-out infinite;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #7d6bb8, #3d5aa3);
+  box-shadow: 0 0 20px rgba(147, 51, 234, 0.8);
+}
+
+/* LIVE Enhanced Input Fields with Glow */
+.dark input[type="search"],
+.dark input[type="text"],
+.dark input[type="number"],
+.dark input[type="email"],
+.dark textarea {
+  background: rgba(26, 31, 58, 0.8) !important;
+  border: 1px solid rgba(147, 51, 234, 0.5) !important;
+  transition: all 0.3s ease;
+}
+
+.dark input[type="search"]:focus,
+.dark input[type="text"]:focus,
+.dark input[type="number"]:focus,
+.dark input[type="email"]:focus,
+.dark textarea:focus {
+  border-color: rgba(147, 51, 234, 0.9) !important;
+  box-shadow: 
+    0 0 25px rgba(147, 51, 234, 0.5),
+    0 0 50px rgba(59, 130, 246, 0.3) !important;
+  background: rgba(26, 31, 58, 0.95) !important;
+  animation: inputGlow 2s ease-in-out infinite;
+}
+
+/* LIVE Image Gallery Glow */
+.dark .image-gallery-main {
+  border: 1px solid rgba(147, 51, 234, 0.4);
+  box-shadow: 
+    0 4px 25px rgba(147, 51, 234, 0.3),
+    0 0 50px rgba(59, 130, 246, 0.15);
+  animation: cardPulseSubtle 4s ease-in-out infinite;
+}
+
+.dark .image-gallery-thumb {
+  border-color: rgba(147, 51, 234, 0.4) !important;
+  box-shadow: 0 0 15px rgba(147, 51, 234, 0.2);
+}
+
+.dark .image-gallery-thumb:hover {
+  border-color: rgba(147, 51, 234, 0.8) !important;
+  box-shadow: 0 0 25px rgba(147, 51, 234, 0.5);
+}
+
+/* LIVE Price Tag with Pulsating Glow */
+.dark .price-tag {
+  text-shadow: 0 0 15px rgba(217, 70, 166, 0.7);
+  animation: priceGlow 2s ease-in-out infinite;
+}
+
+/* LIVE Icon Containers */
+.dark .icon-container {
+  border: 1px solid rgba(147, 51, 234, 0.4);
+  background: rgba(26, 31, 58, 0.6);
+  transition: all 0.3s ease;
+}
+
+.dark .icon-container:hover {
+  border-color: rgba(147, 51, 234, 0.8);
+  box-shadow: 0 0 25px rgba(147, 51, 234, 0.5);
+  background: rgba(26, 31, 58, 0.9);
+}
+
+/* ============================================ */
+/* LIVE ANIMATIONS - More Dynamic & Alive      */
+/* ============================================ */
+
+@keyframes twinkleFast {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes twinkleSlow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.9; }
+}
+
+@keyframes drift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-60px, -60px); }
+}
+
+@keyframes floatLive {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  33% { transform: translate(40px, -40px) rotate(8deg) scale(1.1); }
+  66% { transform: translate(-30px, 30px) rotate(-8deg) scale(0.9); }
+}
+
+@keyframes rotateBorder {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes cardPulse {
+  0%, 100% { 
+    box-shadow: 
+      0 4px 25px rgba(147, 51, 234, 0.3),
+      0 0 50px rgba(59, 130, 246, 0.15);
+  }
+  50% { 
+    box-shadow: 
+      0 4px 30px rgba(147, 51, 234, 0.4),
+      0 0 60px rgba(59, 130, 246, 0.25);
+  }
+}
+
+@keyframes cardPulseSubtle {
+  0%, 100% { 
+    box-shadow: 0 4px 20px rgba(147, 51, 234, 0.2);
+  }
+  50% { 
+    box-shadow: 0 4px 25px rgba(147, 51, 234, 0.3);
+  }
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+@keyframes headerGlow {
+  0%, 100% { 
+    box-shadow: 
+      0 4px 35px rgba(147, 51, 234, 0.3),
+      0 0 60px rgba(59, 130, 246, 0.2);
+  }
+  50% { 
+    box-shadow: 
+      0 4px 40px rgba(147, 51, 234, 0.4),
+      0 0 70px rgba(59, 130, 246, 0.3);
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes shine {
+  0% { left: -100%; }
+  50%, 100% { left: 200%; }
+}
+
+@keyframes thumbGlow {
+  0%, 100% { 
+    box-shadow: 0 0 15px rgba(147, 51, 234, 0.5);
+  }
+  50% { 
+    box-shadow: 0 0 25px rgba(147, 51, 234, 0.8);
+  }
+}
+
+@keyframes inputGlow {
+  0%, 100% { 
+    box-shadow: 
+      0 0 25px rgba(147, 51, 234, 0.5),
+      0 0 50px rgba(59, 130, 246, 0.3);
+  }
+  50% { 
+    box-shadow: 
+      0 0 30px rgba(147, 51, 234, 0.6),
+      0 0 60px rgba(59, 130, 246, 0.4);
+  }
+}
+
+@keyframes priceGlow {
+  0%, 100% { 
+    text-shadow: 0 0 15px rgba(217, 70, 166, 0.7);
+  }
+  50% { 
+    text-shadow: 0 0 25px rgba(217, 70, 166, 1);
+  }
+}
+
+@keyframes shootingStar {
+  0% {
+    background: radial-gradient(circle at 0% 0%, rgba(255,255,255,0.8) 0%, transparent 2%);
+  }
+  25% {
+    background: radial-gradient(circle at 25% 25%, rgba(255,255,255,0.8) 0%, transparent 2%);
+  }
+  50% {
+    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.8) 0%, transparent 2%);
+  }
+  75% {
+    background: radial-gradient(circle at 75% 75%, rgba(255,255,255,0.8) 0%, transparent 2%);
+  }
+  100% {
+    background: radial-gradient(circle at 100% 100%, rgba(255,255,255,0.8) 0%, transparent 2%);
+  }
+}
+
+/* Ensure content is above effects */
+.dark .relative,
+.dark header,
+.dark main {
+  position: relative;
+  z-index: 1;
+}
+</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full border-b border-border-light bg-surface-light/80 backdrop-blur-sm dark:border-border-dark dark:bg-surface-dark/80">
+<div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 py-3">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-text-light-primary dark:text-text-dark-primary">
+<svg class="h-6 w-6 text-primary" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path>
+</svg>
+<h2 class="text-lg font-bold tracking-tight">The Artful Bakehouse</h2>
+</div>
+<nav class="hidden items-center gap-8 md:flex">
+<a class="text-sm font-medium text-text-light-primary hover:text-primary dark:text-text-dark-primary dark:hover:text-primary" href="home.html">Home</a>
+<a class="text-sm font-medium text-text-light-primary hover:text-primary dark:text-text-dark-primary dark:hover:text-primary" href="products.html">Products</a>
+<a class="text-sm font-medium text-primary" href="product-detail.html">Details</a>
+<a class="text-sm font-medium text-text-light-primary hover:text-primary dark:text-text-dark-primary dark:hover:text-primary" href="cart.html">Cart</a>
+<a class="text-sm font-medium text-text-light-primary hover:text-primary dark:text-text-dark-primary dark:hover:text-primary" href="contact.html">Contact</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<label class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-light-secondary dark:text-text-dark-secondary">search</span>
+<input class="h-10 w-full min-w-40 max-w-64 rounded-xl border-none bg-border-light pl-10 pr-4 text-text-light-primary placeholder:text-text-light-secondary focus:outline-none focus:ring-2 focus:ring-primary/50 dark:bg-border-dark dark:text-text-dark-primary dark:placeholder:text-text-dark-secondary" placeholder="Search products..." type="search"/>
+</label>
+<div class="flex gap-2">
+<button id="theme-toggle" class="flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-border-light text-text-light-primary transition-colors hover:bg-primary/20 dark:bg-border-dark dark:text-text-dark-primary dark:hover:bg-primary/30">
+  <span class="material-symbols-outlined dark:hidden">dark_mode</span>
+  <span class="material-symbols-outlined hidden dark:inline">light_mode</span>
+</button>
+<button class="flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-border-light text-text-light-primary transition-colors hover:bg-primary/20 dark:bg-border-dark dark:text-text-dark-primary dark:hover:bg-primary/30">
+<span class="material-symbols-outlined">person</span>
+</button>
+<a href="cart.html" class="relative flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-border-light text-text-light-primary transition-colors hover:bg-primary/20 dark:bg-border-dark dark:text-text-dark-primary dark:hover:bg-primary/30">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="cart-badge absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">0</span>
+</a>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 px-4 sm:px-6 lg:px-20 py-8">
+<div class="max-w-7xl mx-auto">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap gap-2 pb-8">
+<a class="text-text-light-secondary dark:text-text-dark-secondary text-sm font-medium leading-normal hover:text-primary dark:hover:text-primary" href="home.html">Home</a>
+<span class="text-text-light-secondary dark:text-text-dark-secondary text-sm font-medium leading-normal">/</span>
+<a class="text-text-light-secondary dark:text-text-dark-secondary text-sm font-medium leading-normal hover:text-primary dark:hover:text-primary" href="products.html">Breads</a>
+<span class="text-text-light-secondary dark:text-text-dark-secondary text-sm font-medium leading-normal">/</span>
+<span class="text-text-light-primary dark:text-text-dark-primary text-sm font-medium leading-normal">Artisanal Sourdough Loaf</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
+<!-- Left Column: Image Gallery -->
+<div class="flex flex-col gap-4">
+<div class="image-gallery-main w-full bg-center bg-no-repeat bg-cover aspect-[4/3] rounded-xl" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD_AZHakqO6DYTXkaH8M9bYF7BGRwkvg0x5JFU4Gc_YgwAHDebLOOVWOnunFwLt0OflNZtsTwIOiExZo8bAt99DXTYeuzCG_CXq7whHEsOcMekqtdukiWq5IEUpWsLhxTq0sWD6H9vvp2LuhJMcjlb0US-w3hi3iYARFytclTGbT-q6BMZyBQG5QgsvOxKnATIX9iciVn5ELCVrhn363ad8ryvQAsm0LCP1U915dVxFAmlyvAXYGiwxgkaGmr3HFbR1DyKakRpPgqs");'></div>
+<div class="grid grid-cols-4 gap-4">
+<div class="image-gallery-thumb w-full bg-center bg-no-repeat bg-cover aspect-square rounded-lg cursor-pointer border-2 border-primary" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD6-ZOhxi-BLLWz9kuAERfQtEk4ksvkr_dDjAV7WcRp7qgSsiYwSDJDHIM0cRklWbkHWNji256PeYTUKraXorFENzOcUaZ8rpZMuM-yrbB_RSDbTkWhWGTmhu-an24mq_ara6Ejr4-qGOZzzyXpEV1sp_eumadcqSfttQyE6zXDJsg_FfdBkizqnMkCtv9vmL_KRz_PIVeEoEsG-p1-U-G1LtPlxlPJtDfyvZZxmXpneLvXubBCzJrlzYm1NEQMgu3Is4RriRRl8DA");'></div>
+<div class="image-gallery-thumb w-full bg-center bg-no-repeat bg-cover aspect-square rounded-lg cursor-pointer border-2 border-transparent hover:border-primary" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBMCNFL0PECEDkgp6J8hCZllXsT8pdcRvCPA5CqzlRXoBAOC2akmax6_7YGlRuEkGSYjIDbPXzDek9gg5pIpCFt3VBlc4ou-5R5BLZo1eRDGfazh1yGiUrYkkaW6amiYNnz7wruBzqhAaWHYoLkGIWWK6gTuHiUWtuQeEfloptLtDsaTYwSA6ZyRJfLvZIFQLrmyQD1SyBQAZiY3opy93EezrK-BVyThu5HAI18rifF4EFIFcouV28sZKv9f5-WRbUBIIQ8Rvc-J8c");'></div>
+<div class="image-gallery-thumb w-full bg-center bg-no-repeat bg-cover aspect-square rounded-lg cursor-pointer border-2 border-transparent hover:border-primary" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBiRhRVdCpHDKJptx6NoWzboXPj-0C2n0ZXbib5oJpskkfJONk945cr0bhcZcLSivgkM94UtLXhkmHH7dCwsLPjknXGjL5JiPfHS2bVEPiruWjHKll82YFgaMdWcb8HWPyvOierr-DTCjjHIrr1V4Z2jNCEAaqQ0jkuTKxXvW3uQhhO_FSFHKDxKP4VX7-xLnGwveLbRuUEVFv-MyuEtVEI3qTijdsdqsBHLvgxdDLadi5JVb8WEUKbjHfHFkJMD1NtVgEiuikKDXI");'></div>
+<div class="image-gallery-thumb w-full bg-center bg-no-repeat bg-cover aspect-square rounded-lg cursor-pointer border-2 border-transparent hover:border-primary" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA6TRHv0kP6LoMDEy9N7wOLOuOZwUkbii7_5fOtipJB-CeYHXwhcdTVuyMYG2QtXPhvWLOr8AUlFKSafUccsyqZfkK5dBjiGP1WFomUT5hL87C5lH-GK63b8nwc5QpaPrY27EGx8ELW1qqp5_q_hOJbrbLwh1sbMHC8aOBPzlScd72SNQpi2W-RDFPQ9Yhr5XOYUbD-gY_WAEIlYBaayVAxQrZpGh6gUPj_CvlWfwAjjjmjhd4pxss7EjVGRgtTCdewPQ2ii-7kPR0");'></div>
+</div>
+</div>
+<!-- Right Column: Product Info -->
+<div class="flex flex-col gap-6">
+<div>
+<h1 class="text-4xl font-black tracking-tight text-text-light-primary dark:text-text-dark-primary mb-2">Artisanal Sourdough Loaf</h1>
+<p class="text-base text-text-light-secondary dark:text-text-dark-secondary">Handcrafted with traditional methods and natural fermentation</p>
+</div>
+<div class="flex items-baseline gap-3">
+<span class="price-tag text-4xl font-black text-text-light-primary dark:text-text-dark-primary">$8.00</span>
+<span class="text-sm text-text-light-secondary dark:text-text-dark-secondary line-through">$10.00</span>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="text-sm font-bold text-text-light-primary dark:text-text-dark-primary uppercase">Description</h3>
+<p class="text-base text-text-light-secondary dark:text-text-dark-secondary leading-relaxed">
+Our signature sourdough is made using a 100-year-old starter culture, giving it that distinctive tangy flavor and chewy texture. Each loaf is hand-shaped and baked to perfection with a crispy golden crust and soft, airy interior. Perfect for sandwiches, toast, or simply enjoyed with butter.
+</p>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="text-sm font-bold text-text-light-primary dark:text-text-dark-primary uppercase">Ingredients</h3>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary">Organic wheat flour, water, sea salt, sourdough starter</p>
+</div>
+<div class="flex items-center gap-4">
+<label class="text-sm font-bold text-text-light-primary dark:text-text-dark-primary">Quantity:</label>
+<div class="flex items-center gap-2">
+<button class="icon-container flex h-10 w-10 items-center justify-center rounded-lg border-2 border-border-light dark:border-border-dark hover:border-primary hover:bg-primary/10 transition-colors">
+<span class="text-xl font-bold text-text-light-primary dark:text-text-dark-primary">-</span>
+</button>
+<input class="w-16 text-center border-2 border-border-light dark:border-border-dark rounded-lg p-2 bg-transparent text-text-light-primary dark:text-text-dark-primary focus:outline-none focus:ring-2 focus:ring-primary" type="number" value="1" min="1"/>
+<button class="icon-container flex h-10 w-10 items-center justify-center rounded-lg border-2 border-border-light dark:border-border-dark hover:border-primary hover:bg-primary/10 transition-colors">
+<span class="text-xl font-bold text-text-light-primary dark:text-text-dark-primary">+</span>
+</button>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="flex-1 flex h-14 items-center justify-center gap-2 rounded-xl bg-primary text-white font-bold text-lg hover:bg-opacity-90 transition-all hover:scale-[1.02]">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span>Add to Cart</span>
+</button>
+<button class="icon-container flex h-14 w-14 items-center justify-center rounded-xl border-2 border-border-light dark:border-border-dark hover:border-primary hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-text-light-primary dark:text-text-dark-primary">favorite_border</span>
+</button>
+</div>
+<div class="grid grid-cols-3 gap-4 pt-4 border-t border-border-light dark:border-border-dark">
+<div class="flex flex-col items-center text-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">local_shipping</span>
+<p class="text-xs text-text-light-secondary dark:text-text-dark-secondary">Free Shipping</p>
+</div>
+<div class="flex flex-col items-center text-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">restaurant</span>
+<p class="text-xs text-text-light-secondary dark:text-text-dark-secondary">Fresh Daily</p>
+</div>
+<div class="flex flex-col items-center text-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">verified</span>
+<p class="text-xs text-text-light-secondary dark:text-text-dark-secondary">Quality Guaranteed</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+
+<script>
+// Theme toggle functionality
+const themeToggle = document.getElementById('theme-toggle');
+const htmlElement = document.documentElement;
+
+// Check for saved theme preference or default to 'light'
+const currentTheme = localStorage.getItem('theme') || 'light';
+htmlElement.classList.remove('light', 'dark');
+htmlElement.classList.add(currentTheme);
+
+themeToggle.addEventListener('click', function() {
+  if (htmlElement.classList.contains('light')) {
+    htmlElement.classList.remove('light');
+    htmlElement.classList.add('dark');
+    localStorage.setItem('theme', 'dark');
+  } else {
+    htmlElement.classList.remove('dark');
+    htmlElement.classList.add('light');
+    localStorage.setItem('theme', 'light');
+  }
+});
+</script>
+</body>
+</html>

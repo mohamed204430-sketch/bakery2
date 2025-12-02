@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Artful Bakehouse - Premium Baked Goods</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+darkMode: "class",
+theme: {
+extend: {
+colors: {
+"primary": "#ee5b2b",
+"background-light": "#fcf9f8",
+"background-dark": "#0a0e27",
+"surface-light": "#ffffff",
+"surface-dark": "#1a1f3a",
+"text-light-primary": "#1b110d",
+"text-light-secondary": "#9a5f4c",
+"text-dark-primary": "#e8e6ff",
+"text-dark-secondary": "#9d97d4",
+"border-light": "#f3eae7",
+"border-dark": "#2d3561",
+},
+fontFamily: {
+"display": ["Plus Jakarta Sans", "sans-serif"]
+},
+borderRadius: {
+"DEFAULT": "0.5rem",
+"lg": "1rem",
+"xl": "1.5rem",
+"full": "9999px"
+},
+},
+},
+}
+</script>
+<style>
+body {
+font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.material-symbols-outlined {
+font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* ============================================ */
+/* LIGHT MODE - Clean & Simple (Default)       */
+/* ============================================ */
+
+/* Light mode has no special effects - clean bakery design */
+
+/* ============================================ */
+/* DARK MODE - LIVE GALAXY THEME 🌌           */
+/* ============================================ */
+
+/* Enhanced LIVE Galaxy Background with Movement */
+.dark body {
+  background: linear-gradient(135deg, #0a0e27 0%, #1a0b2e 50%, #16213e 100%);
+  background-attachment: fixed;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* LIVE Animated Stars Layer 1 - Fast Twinkling */
+.dark body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background-image:
+    radial-gradient(3px 3px at 20% 30%, rgba(255,255,255,1), transparent),
+    radial-gradient(2px 2px at 60% 70%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(2px 2px at 50% 50%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 80% 10%, rgba(147, 51, 234, 1), transparent),
+    radial-gradient(3px 3px at 90% 60%, rgba(59, 130, 246, 1), transparent),
+    radial-gradient(2px 2px at 33% 80%, rgba(217, 70, 166, 1), transparent),
+    radial-gradient(1px 1px at 75% 40%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(2px 2px at 15% 60%, rgba(147, 51, 234, 0.8), transparent),
+    radial-gradient(1px 1px at 45% 25%, rgba(59, 130, 246, 0.9), transparent),
+    radial-gradient(2px 2px at 85% 85%, rgba(217, 70, 166, 0.9), transparent),
+    radial-gradient(1px 1px at 25% 45%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(3px 3px at 65% 15%, rgba(147, 51, 234, 0.9), transparent);
+  background-size: 300% 300%;
+  background-position: 0% 0%;
+  opacity: 0.7;
+  animation: twinkleFast 2s ease-in-out infinite, drift 25s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* LIVE Animated Stars Layer 2 - Medium Twinkling */
+.dark body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, rgba(217, 70, 166, 1), transparent),
+    radial-gradient(1px 1px at 40% 60%, rgba(255,255,255,1), transparent),
+    radial-gradient(2px 2px at 70% 30%, rgba(59, 130, 246, 1), transparent),
+    radial-gradient(1px 1px at 25% 80%, rgba(147, 51, 234, 1), transparent),
+    radial-gradient(3px 3px at 85% 50%, rgba(255,255,255,1), transparent),
+    radial-gradient(1px 1px at 45% 15%, rgba(217, 70, 166, 0.9), transparent),
+    radial-gradient(2px 2px at 65% 85%, rgba(59, 130, 246, 0.9), transparent),
+    radial-gradient(1px 1px at 30% 35%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 55% 55%, rgba(147, 51, 234, 0.9), transparent),
+    radial-gradient(1px 1px at 75% 75%, rgba(217, 70, 166, 0.8), transparent);
+  background-size: 250% 250%;
+  opacity: 0.6;
+  animation: twinkleSlow 4s ease-in-out infinite reverse, drift 35s linear infinite reverse;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* LIVE Moving Nebula Clouds - Continuous Animation */
+.dark .layout-container::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: 
+    radial-gradient(ellipse at 20% 30%, rgba(147, 51, 234, 0.4) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(59, 130, 246, 0.4) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(217, 70, 166, 0.3) 0%, transparent 60%),
+    radial-gradient(ellipse at 30% 80%, rgba(147, 51, 234, 0.3) 0%, transparent 55%),
+    radial-gradient(ellipse at 70% 20%, rgba(59, 130, 246, 0.3) 0%, transparent 55%);
+  animation: floatLive 15s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* LIVE Shooting Stars */
+.dark .layout-container::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  pointer-events: none;
+  z-index: 0;
+  animation: shootingStar 8s linear infinite;
+}
+
+/* LIVE Enhanced Card Glow Effects - Pulsating */
+.dark .product-card {
+  background: linear-gradient(145deg, rgba(26, 31, 58, 0.95) 0%, rgba(21, 25, 55, 0.98) 100%);
+  border: 1px solid rgba(147, 51, 234, 0.4);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  box-shadow: 
+    0 4px 25px rgba(147, 51, 234, 0.3),
+    0 0 50px rgba(59, 130, 246, 0.15);
+  animation: cardPulse 3s ease-in-out infinite;
+}
+
+.dark .product-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(147, 51, 234, 0.4), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.dark .product-card:hover::before {
+  opacity: 1;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+.dark .product-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  border-color: rgba(147, 51, 234, 0.8);
+  box-shadow: 
+    0 10px 40px rgba(147, 51, 234, 0.5),
+    0 0 80px rgba(59, 130, 246, 0.4),
+    0 0 120px rgba(217, 70, 166, 0.3);
+}
+
+/* LIVE Rotating Border Animation */
+.dark .product-card::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  background: linear-gradient(45deg, 
+    rgba(147, 51, 234, 0.8),
+    rgba(59, 130, 246, 0.8),
+    rgba(217, 70, 166, 0.8),
+    rgba(147, 51, 234, 0.8));
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+  filter: blur(12px);
+  animation: rotateBorder 4s linear infinite;
+}
+
+.dark .product-card:hover::after {
+  opacity: 0.8;
+}
+
+/* LIVE Enhanced Header Nebula with Pulse */
+.dark header {
+  background: linear-gradient(180deg, 
+    rgba(26, 31, 58, 0.98) 0%, 
+    rgba(15, 19, 40, 0.95) 100%) !important;
+  backdrop-filter: blur(25px);
+  border-bottom: 1px solid rgba(147, 51, 234, 0.5) !important;
+  box-shadow: 
+    0 4px 35px rgba(147, 51, 234, 0.3),
+    0 0 60px rgba(59, 130, 246, 0.2);
+  animation: headerGlow 4s ease-in-out infinite;
+}
+
+/* LIVE Galaxy Buttons with Shine Effect */
+.dark .bg-primary,
+.dark button.bg-primary {
+  background: linear-gradient(135deg, #ee5b2b 0%, #d946a6 50%, #9333ea 100%);
+  background-size: 200% 200%;
+  box-shadow: 0 4px 25px rgba(217, 70, 166, 0.6);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  animation: gradientShift 3s ease infinite;
+}
+
+.dark .bg-primary::before,
+.dark button.bg-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: shine 2s ease-in-out infinite;
+}
+
+.dark .bg-primary:hover,
+.dark button.bg-primary:hover {
+  box-shadow: 
+    0 6px 35px rgba(217, 70, 166, 0.8),
+    0 0 50px rgba(147, 51, 234, 0.6);
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* LIVE Cosmic Scrollbar with Glow */
+.dark ::-webkit-scrollbar {
+  width: 12px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #0a0e27;
+  border-left: 1px solid rgba(147, 51, 234, 0.3);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #5b4b8a, #2c3e7a);
+  border-radius: 6px;
+  border: 2px solid #0a0e27;
+  box-shadow: 0 0 15px rgba(147, 51, 234, 0.5);
+  animation: thumbGlow 2s ease-in-out infinite;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #7d6bb8, #3d5aa3);
+  box-shadow: 0 0 20px rgba(147, 51, 234, 0.8);
+}
+
+/* LIVE Filter Sidebar with Pulse */
+.dark .filter-card {
+  background: linear-gradient(145deg, rgba(26, 31, 58, 0.85) 0%, rgba(21, 25, 55, 0.95) 100%);
+  border: 1px solid rgba(147, 51, 234, 0.4);
+  box-shadow: 0 4px 20px rgba(147, 51, 234, 0.2);
+  animation: cardPulseSubtle 4s ease-in-out infinite;
+}
+
+/* LIVE Enhanced Input Fields with Glow */
+.dark input[type="search"],
+.dark input[type="text"],
+.dark input[type="email"],
+.dark textarea {
+  background: rgba(26, 31, 58, 0.8) !important;
+  border: 1px solid rgba(147, 51, 234, 0.5) !important;
+  transition: all 0.3s ease;
+}
+
+.dark input[type="search"]:focus,
+.dark input[type="text"]:focus,
+.dark input[type="email"]:focus,
+.dark textarea:focus {
+  border-color: rgba(147, 51, 234, 0.9) !important;
+  box-shadow: 
+    0 0 25px rgba(147, 51, 234, 0.5),
+    0 0 50px rgba(59, 130, 246, 0.3) !important;
+  background: rgba(26, 31, 58, 0.95) !important;
+  animation: inputGlow 2s ease-in-out infinite;
+}
+
+/* LIVE Galaxy Checkbox with Pulse */
+.dark input[type="checkbox"]:checked {
+  background: linear-gradient(135deg, #ee5b2b, #d946a6, #9333ea) !important;
+  border-color: #d946a6 !important;
+  box-shadow: 0 0 15px rgba(217, 70, 166, 0.8);
+  animation: checkboxGlow 1.5s ease-in-out infinite;
+}
+
+/* LIVE Enhanced Range Slider */
+input[type="range"]::-webkit-slider-thumb {
+-webkit-appearance: none;
+appearance: none;
+width: 20px;
+height: 20px;
+background: linear-gradient(135deg, #ee5b2b, #d946a6, #9333ea);
+border-radius: 50%;
+cursor: pointer;
+margin-top: -8px;
+box-shadow: 0 0 20px rgba(217, 70, 166, 0.9);
+transition: all 0.3s ease;
+animation: thumbPulse 2s ease-in-out infinite;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+transform: scale(1.3);
+box-shadow: 0 0 30px rgba(217, 70, 166, 1);
+}
+
+.dark input[type="range"]::-webkit-slider-track {
+background: linear-gradient(90deg, 
+  rgba(147, 51, 234, 0.4),
+  rgba(59, 130, 246, 0.4));
+box-shadow: 0 0 10px rgba(147, 51, 234, 0.3);
+}
+
+/* LIVE Price Tag with Pulsating Glow */
+.dark .price-tag {
+  text-shadow: 0 0 15px rgba(217, 70, 166, 0.7);
+  animation: priceGlow 2s ease-in-out infinite;
+}
+
+/* LIVE Category Badge with Shimmer */
+.dark .category-badge {
+  background: linear-gradient(135deg, rgba(147, 51, 234, 0.4), rgba(59, 130, 246, 0.4));
+  border: 1px solid rgba(147, 51, 234, 0.6);
+  box-shadow: 0 0 20px rgba(147, 51, 234, 0.4);
+  animation: badgeShimmer 3s ease-in-out infinite;
+}
+
+/* ============================================ */
+/* LIVE ANIMATIONS - More Dynamic & Alive      */
+/* ============================================ */
+
+@keyframes twinkleFast {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes twinkleSlow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.9; }
+}
+
+@keyframes drift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-60px, -60px); }
+}
+
+@keyframes floatLive {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  33% { transform: translate(40px, -40px) rotate(8deg) scale(1.1); }
+  66% { transform: translate(-30px, 30px) rotate(-8deg) scale(0.9); }
+}
+
+@keyframes rotateBorder {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes cardPulse {
+  0%, 100% { 
+    box-shadow: 
+      0 4px 25px rgba(147, 51, 234, 0.3),
+      0 0 50px rgba(59, 130, 246, 0.15);
+  }
+  50% { 
+    box-shadow: 
+      0 4px 30px rgba(147, 51, 234, 0.4),
+      0 0 60px rgba(59, 130, 246, 0.25);
+  }
+}
+
+@keyframes cardPulseSubtle {
+  0%, 100% { 
+    box-shadow: 0 4px 20px rgba(147, 51, 234, 0.2);
+  }
+  50% { 
+    box-shadow: 0 4px 25px rgba(147, 51, 234, 0.3);
+  }
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+@keyframes headerGlow {
+  0%, 100% { 
+    box-shadow: 
+      0 4px 35px rgba(147, 51, 234, 0.3),
+      0 0 60px rgba(59, 130, 246, 0.2);
+  }
+  50% { 
+    box-shadow: 
+      0 4px 40px rgba(147, 51, 234, 0.4),
+      0 0 70px rgba(59, 130, 246, 0.3);
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes shine {
+  0% { left: -100%; }
+  50%, 100% { left: 200%; }
+}
+
+@keyframes thumbGlow {
+  0%, 100% { 
+    box-shadow: 0 0 15px rgba(147, 51, 234, 0.5);
+  }
+  50% { 
+    box-shadow: 0 0 25px rgba(147, 51, 234, 0.8);
+  }
+}
+
+@keyframes inputGlow {
+  0%, 100% { 
+    box-shadow: 
+      0 0 25px rgba(147, 51, 234, 0.5),
+      0 0 50px rgba(59, 130, 246, 0.3);
+  }
+  50% { 
+    box-shadow: 
+      0 0 30px rgba(147, 51, 234, 0.6),
+      0 0 60px rgba(59, 130, 246, 0.4);
+  }
+}
+
+@keyframes checkboxGlow {
+  0%, 100% { 
+    box-shadow: 0 0 15px rgba(217, 70, 166, 0.8);
+  }
+  50% { 
+    box-shadow: 0 0 25px rgba(217, 70, 166, 1);
+  }
+}
+
+@keyframes thumbPulse {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(217, 70, 166, 0.9);
+  }
+  50% { 
+    box-shadow: 0 0 30px rgba(217, 70, 166, 1);
+  }
+}
+
+@keyframes priceGlow {
+  0%, 100% { 
+    text-shadow: 0 0 15px rgba(217, 70, 166, 0.7);
+  }
+  50% { 
+    text-shadow: 0 0 25px rgba(217, 70, 166, 1);
+  }
+}
+
+@keyframes badgeShimmer {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(147, 51, 234, 0.4);
+  }
+  50% { 
+    box-shadow: 0 0 30px rgba(147, 51, 234, 0.6);
+  }
+}
+
+@keyframes shootingStar {
+  0% {
+    background: radial-gradient(circle at 0% 0%, rgba(255,255,255,0.8) 0%, transparent 2%);
+  }
+  25% {
+    background: radial-gradient(circle at 25% 25%, rgba(255,255,255,0.8) 0%, transparent 2%);
+  }
+  50% {
+    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.8) 0%, transparent 2%);
+  }
+  75% {
+    background: radial-gradient(circle at 75% 75%, rgba(255,255,255,0.8) 0%, transparent 2%);
+  }
+  100% {
+    background: radial-gradient(circle at 100% 100%, rgba(255,255,255,0.8) 0%, transparent 2%);
+  }
+}
+
+/* Ensure content is above effects */
+.dark .relative,
+.dark header,
+.dark main {
+  position: relative;
+  z-index: 1;
+}
+</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full border-b border-border-light bg-surface-light/80 backdrop-blur-sm dark:border-border-dark dark:bg-surface-dark/80">
+<div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 py-3">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-text-light-primary dark:text-text-dark-primary">
+<svg class="h-6 w-6 text-primary" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M44 4H30.6666V17.3334H17.3334V30.6666H4V44H44V4Z" fill="currentColor"></path>
+</svg>
+<h2 class="text-lg font-bold tracking-tight">The Artful Bakehouse</h2>
+</div>
+<nav class="hidden items-center gap-8 md:flex">
+<a class="text-sm font-medium text-text-light-primary hover:text-primary dark:text-text-dark-primary dark:hover:text-primary" href="home.html">Home</a>
+<a class="text-sm font-medium text-primary" href="products.html">Products</a>
+<a class="text-sm font-medium text-text-light-primary hover:text-primary dark:text-text-dark-primary dark:hover:text-primary" href="product-detail.html">Details</a>
+<a class="text-sm font-medium text-text-light-primary hover:text-primary dark:text-text-dark-primary dark:hover:text-primary" href="cart.html">Cart</a>
+<a class="text-sm font-medium text-text-light-primary hover:text-primary dark:text-text-dark-primary dark:hover:text-primary" href="contact.html">Contact</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<label class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-light-secondary dark:text-text-dark-secondary">search</span>
+<input class="h-10 w-full min-w-40 max-w-64 rounded-xl border-none bg-border-light pl-10 pr-4 text-text-light-primary placeholder:text-text-light-secondary focus:outline-none focus:ring-2 focus:ring-primary/50 dark:bg-border-dark dark:text-text-dark-primary dark:placeholder:text-text-dark-secondary" placeholder="Search products..." type="search"/>
+</label>
+<div class="flex gap-2">
+<button id="theme-toggle" class="flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-border-light text-text-light-primary transition-colors hover:bg-primary/20 dark:bg-border-dark dark:text-text-dark-primary dark:hover:bg-primary/30">
+  <span class="material-symbols-outlined dark:hidden">dark_mode</span>
+  <span class="material-symbols-outlined hidden dark:inline">light_mode</span>
+</button>
+<button class="flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-border-light text-text-light-primary transition-colors hover:bg-primary/20 dark:bg-border-dark dark:text-text-dark-primary dark:hover:bg-primary/30">
+<span class="material-symbols-outlined">person</span>
+</button>
+<a href="cart.html" class="relative flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-border-light text-text-light-primary transition-colors hover:bg-primary/20 dark:bg-border-dark dark:text-text-dark-primary dark:hover:bg-primary/30">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="cart-badge absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">0</span>
+</a>
+</div>
+</div>
+</div>
+</header>
+
+<main class="px-4 sm:px-10 lg:px-20 xl:px-40 py-8">
+<div class="layout-content-container mx-auto flex max-w-7xl flex-col flex-1">
+
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap gap-2 px-4 mb-6">
+<a class="text-text-light-secondary dark:text-text-dark-secondary text-sm font-medium leading-normal hover:text-primary" href="home.html">Home</a>
+<span class="text-text-light-secondary dark:text-text-dark-secondary text-sm font-medium leading-normal">/</span>
+<span class="text-text-light-primary dark:text-text-dark-primary text-sm font-medium leading-normal">Products</span>
+</div>
+
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between gap-3 p-4 mb-8">
+<div class="flex min-w-72 flex-col gap-3">
+<p class="text-text-light-primary dark:text-text-dark-primary text-4xl font-black leading-tight tracking-[-0.033em]">Our Baked Goods</p>
+<p class="text-text-light-secondary dark:text-text-dark-secondary text-base font-normal leading-normal">Welcome to our bakery! Check out our daily specials and new additions below.</p>
+</div>
+</div>
+
+<div class="flex flex-col lg:flex-row gap-8">
+
+<!-- Filters Sidebar -->
+<aside class="w-full lg:w-1/4">
+<div class="sticky top-28 space-y-8">
+
+<!-- Categories -->
+<div class="p-4 border border-border-light dark:border-border-dark rounded-xl bg-surface-light dark:bg-surface-dark filter-card">
+<h3 class="text-text-light-primary dark:text-text-dark-primary text-lg font-bold leading-tight tracking-[-0.015em] pb-2">Categories</h3>
+<div class="px-0">
+<label class="flex gap-x-3 py-3 flex-row cursor-pointer">
+<input data-category="cakes" class="h-5 w-5 rounded border-border-light dark:border-border-dark border-2 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0 focus:border-border-light dark:focus:border-border-dark" type="checkbox"/>
+<p class="text-text-light-primary dark:text-text-dark-primary text-base font-normal leading-normal">Cakes</p>
+</label>
+<label class="flex gap-x-3 py-3 flex-row cursor-pointer">
+<input data-category="pastries" class="h-5 w-5 rounded border-border-light dark:border-border-dark border-2 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0 focus:border-border-light dark:focus:border-border-dark" type="checkbox"/>
+<p class="text-text-light-primary dark:text-text-dark-primary text-base font-normal leading-normal">Pastries</p>
+</label>
+<label class="flex gap-x-3 py-3 flex-row cursor-pointer">
+<input data-category="breads" class="h-5 w-5 rounded border-border-light dark:border-border-dark border-2 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0 focus:border-border-light dark:focus:border-border-dark" type="checkbox"/>
+<p class="text-text-light-primary dark:text-text-dark-primary text-base font-normal leading-normal">Breads</p>
+</label>
+<label class="flex gap-x-3 py-3 flex-row cursor-pointer">
+<input data-category="cookies" class="h-5 w-5 rounded border-border-light dark:border-border-dark border-2 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0 focus:border-border-light dark:focus:border-border-dark" type="checkbox"/>
+<p class="text-text-light-primary dark:text-text-dark-primary text-base font-normal leading-normal">Cookies</p>
+</label>
+</div>
+</div>
+
+<!-- Price Range -->
+<div class="p-4 border border-border-light dark:border-border-dark rounded-xl bg-surface-light dark:bg-surface-dark filter-card">
+<h3 class="text-text-light-primary dark:text-text-dark-primary text-lg font-bold leading-tight tracking-[-0.015em] pb-2">Price Range</h3>
+<div class="pt-4">
+<input class="w-full h-1 bg-border-light dark:bg-border-dark rounded-full appearance-none accent-primary" max="100" min="0" type="range" value="50"/>
+<div class="flex justify-between text-sm text-text-light-secondary dark:text-text-dark-secondary mt-2">
+<span>$0</span>
+<span>$100</span>
+</div>
+</div>
+</div>
+
+<!-- Availability -->
+<div class="p-4 border border-border-light dark:border-border-dark rounded-xl bg-surface-light dark:bg-surface-dark filter-card">
+<h3 class="text-text-light-primary dark:text-text-dark-primary text-lg font-bold leading-tight tracking-[-0.015em] pb-2">Availability</h3>
+<label class="flex items-center justify-between cursor-pointer py-3">
+<span class="text-text-light-primary dark:text-text-dark-primary text-base font-normal leading-normal">In Stock Only</span>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-border-light peer-focus:outline-none rounded-full peer dark:bg-border-dark peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</div>
+</label>
+</div>
+
+</div>
+</aside>
+
+<!-- Products Grid -->
+<div class="w-full lg:w-3/4">
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+
+<!-- CAKES (7 products) -->
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="cakes">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Chocolate Fudge Cake"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🎂 Cake</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Chocolate Fudge Cake</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Rich, moist chocolate cake with a creamy fudge frosting.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$25.00</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="cakes">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://images.pexels.com/photos/1721932/pexels-photo-1721932.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Red Velvet Celebration Cake"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🎂 Cake</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Red Velvet Celebration Cake</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Multi-layered red velvet with cream cheese frosting.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$45.00</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="cakes">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://images.unsplash.com/photo-1488477304112-4944851de03d?auto=format&fit=crop&w=800&q=80" alt="Lemon Drizzle Cake"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🎂 Cake</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Lemon Drizzle Cake</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Zesty lemon sponge with sweet citrus glaze.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$22.00</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="cakes">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://plus.unsplash.com/premium_photo-1714662416164-634481c83567?q=80&w=1169&auto=format&fit=crop" alt="Classic Carrot Cake"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🎂 Cake</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Classic Carrot Cake</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Spiced carrot cake with walnuts and cream cheese frosting.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$28.00</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="cakes">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=800&q=80" alt="Vanilla Birthday Cake"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🎂 Cake</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Vanilla Birthday Cake</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Classic vanilla sponge with buttercream frosting and sprinkles.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$30.00</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="cakes">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://images.pexels.com/photos/1126359/pexels-photo-1126359.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Strawberry Shortcake"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🎂 Cake</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Strawberry Shortcake</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Light sponge layered with fresh strawberries and whipped cream.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$32.00</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="cakes">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&q=80" alt="Tiramisu Cake"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🎂 Cake</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Tiramisu Cake</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Italian coffee-soaked layers with mascarpone cream.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$35.00</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<!-- BREADS (7 products) -->
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="breads">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://plus.unsplash.com/premium_photo-1726761713380-59275b2dc2c5?q=80&w=1170&auto=format&fit=crop" alt="Artisanal Sourdough Loaf"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🍞 Bread</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Artisanal Sourdough Loaf</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Classic sourdough with a chewy crust and soft interior.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$8.00</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="breads">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://images.unsplash.com/photo-1568471173242-461f0a730452?q=80&w=1147&auto=format&fit=crop" alt="French Baguette"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🍞 Bread</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">French Baguette</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Crispy golden crust with airy, tender crumb inside.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$5.50</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="breads">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://images.unsplash.com/photo-1671576130514-31bab884c2e7?q=80&w=751&auto=format&fit=crop" alt="Seeded Multigrain Bread"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🍞 Bread</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Seeded Multigrain Bread</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Healthy whole grain bread loaded with seeds and nuts.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$9.50</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="breads">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://images.unsplash.com/photo-1670842587871-326b95acbc8c?q=80&w=687&auto=format&fit=crop" alt="Italian Ciabatta"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🍞 Bread</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Italian Ciabatta</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Light and airy Italian bread perfect for sandwiches.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$7.00</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="breads">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://images.unsplash.com/photo-1691862469586-9c7c183b27b7?q=80&w=687&auto=format&fit=crop" alt="Whole Wheat Sandwich Loaf"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🍞 Bread</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Whole Wheat Sandwich Loaf</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Soft whole wheat bread ideal for everyday sandwiches.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$6.00</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="breads">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://images.unsplash.com/photo-1759749597937-45b1e6c1a7c9?q=80&w=687&auto=format&fit=crop" alt="Rosemary Focaccia"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🍞 Bread</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Rosemary Focaccia</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Olive oil bread topped with fresh rosemary and sea salt.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$8.50</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="breads">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=800&q=80" alt="Rye Bread"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🍞 Bread</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Dark Rye Bread</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Traditional rye bread with caraway seeds and robust flavor.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$7.50</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<!-- PASTRIES (7 products) -->
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="pastries">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://images.unsplash.com/photo-1623334044303-241021148842?q=80&w=1170&auto=format&fit=crop" alt="Buttery Croissants"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🥐 Pastry</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Buttery Croissants</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Flaky, golden-brown croissants with layers of butter.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$4.50</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="pastries">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://images.unsplash.com/photo-1589007797526-ed40d157365d?q=80&w=735&auto=format&fit=crop" alt="Pain au Chocolat"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🥐 Pastry</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Pain au Chocolat</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Flaky pastry filled with rich dark chocolate.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$5.00</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="pastries">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://images.unsplash.com/photo-1565182363525-f95648bbeee0?q=80&w=1170&auto=format&fit=crop" alt="Almond Croissant"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🥐 Pastry</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Almond Croissant</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Croissant filled with almond cream and topped with sliced almonds.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$5.50</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="pastries">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://images.unsplash.com/photo-1635709579812-b3256d639756?q=80&w=929&auto=format&fit=crop" alt="Fresh Fruit Tart"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🥐 Pastry</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Fresh Fruit Tart</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Buttery tart shell with vanilla custard and seasonal fruits.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$6.50</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="pastries">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://plus.unsplash.com/premium_photo-1673282157352-7b385a1d9ed7?q=80&w=702&auto=format&fit=crop" alt="Danish Pastry"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🥐 Pastry</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Danish Pastry</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Sweet pastry with fruit filling and cream cheese.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$4.75</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="pastries">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://images.unsplash.com/photo-1593872423141-bb230bd352c6?q=80&w=687&auto=format&fit=crop" alt="Cinnamon Roll"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🥐 Pastry</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Cinnamon Roll</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Soft roll swirled with cinnamon and topped with cream cheese icing.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$5.25</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="pastries">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=800&q=80" alt="Eclair"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🥐 Pastry</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Chocolate Éclair</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Choux pastry filled with cream and topped with chocolate glaze.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$5.75</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<!-- COOKIES (7 products) -->
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="cookies">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://plus.unsplash.com/premium_photo-1673967816735-fcbeec26553a?q=80&w=1170&auto=format&fit=crop" alt="Chocolate Chip Cookies"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🍪 Cookie</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Chocolate Chip Cookies</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Classic cookies loaded with chocolate chips.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$12.00</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="cookies">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://images.unsplash.com/photo-1508737601172-f5398fa27b85?q=80&w=1174&auto=format&fit=crop" alt="Oatmeal Raisin Cookies"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🍪 Cookie</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Oatmeal Raisin Cookies</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Chewy oatmeal cookies with plump raisins.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$11.00</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="cookies">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://images.unsplash.com/photo-1519682214708-973477a2529a?q=80&w=1170&auto=format&fit=crop" alt="Double Chocolate Cookies"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🍪 Cookie</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Double Chocolate Cookies</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Rich chocolate cookies with white and dark chocolate chunks.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$13.00</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="cookies">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://images.unsplash.com/photo-1607919965349-c3c790913de7?q=80&w=687&auto=format&fit=crop" alt="Peanut Butter Cookies"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🍪 Cookie</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Peanut Butter Cookies</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Soft cookies with creamy peanut butter flavor.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$11.50</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="cookies">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://images.unsplash.com/photo-1672351883507-212c1c70f9e9?q=80&w=687&auto=format&fit=crop" alt="Sugar Cookies"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🍪 Cookie</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Sugar Cookies</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Classic buttery sugar cookies with colorful icing.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$10.00</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="cookies">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://plus.unsplash.com/premium_photo-1723651299489-be59274e33d2?q=80&w=1210&auto=format&fit=crop" alt="Snickerdoodles"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🍪 Cookie</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Snickerdoodles</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Soft cinnamon-sugar cookies with a slightly tangy flavor.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$11.00</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col overflow-hidden rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark product-card group" data-category="cookies">
+<div class="relative overflow-hidden">
+<img class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=800&q=80" alt="Macadamia Cookies"/>
+<span class="category-badge absolute top-3 right-3 px-3 py-1 text-xs font-bold text-text-light-primary dark:text-text-dark-primary rounded-full bg-border-light dark:bg-transparent">🍪 Cookie</span>
+</div>
+<div class="flex flex-col p-4 flex-grow">
+<h4 class="text-lg font-bold text-text-light-primary dark:text-text-dark-primary">Macadamia Nut Cookies</h4>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary mt-1 flex-grow">Buttery cookies studded with white chocolate and macadamia nuts.</p>
+<div class="flex items-center justify-between mt-4">
+<span class="text-xl font-black text-text-light-primary dark:text-text-dark-primary price-tag">$14.00</span>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold gap-2 hover:bg-opacity-90">Add to Cart</button>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+</main>
+</div>
+</div>
+
+<script>
+  // Theme toggle functionality - Default to LIGHT mode
+  const themeToggle = document.getElementById('theme-toggle');
+  const htmlElement = document.documentElement;
+
+  // Check for saved theme preference or default to 'light'
+  const currentTheme = localStorage.getItem('theme') || 'light';
+  htmlElement.classList.toggle('dark', currentTheme === 'dark');
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      htmlElement.classList.toggle('dark');
+      const theme = htmlElement.classList.contains('dark') ? 'dark' : 'light';
+      localStorage.setItem('theme', theme);
+    });
+  }
+
+  // Filter functionality
+  const categoryFilters = document.querySelectorAll('[data-category]');
+  const productCards = document.querySelectorAll('.product-card');
+
+  categoryFilters.forEach(filter => {
+    filter.addEventListener('change', () => {
+      const checkedCategories = Array.from(categoryFilters)
+        .filter(f => f.checked)
+        .map(f => f.getAttribute('data-category'));
+
+      productCards.forEach(card => {
+        const cardCategory = card.getAttribute('data-category');
+        if (checkedCategories.length === 0 || checkedCategories.includes(cardCategory)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>
